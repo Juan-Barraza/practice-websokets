@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Example</title>
+  </head>
+  <body>
+    <h1>Post Application Tester</h1>
+  </body>
+  <script>
+    fetch("http://localhost:5050/api/v1/posts?limit=3", {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization:
+          "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoxLCJleHAiOjE3NTk5NDI3Mzd9.aybf52ND0uA0zB7rk2TOmueik-vUWZItVQxgO2ts83I",
+      },
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((json) => {
+        console.log(json);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+
+    var ws = new WebSocket("ws://localhost:5050/ws");
+     ws.onopen = () => {
+        console.log("Connect to websocket")
+     };
+     ws.onmessage = (e) => {
+        console.log(e.data)
+     };
+
+     ws.onerror = (e) => {
+        console.log("error: " + e.data);
+     };
+  </script>
+</html>
